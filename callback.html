@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Bob's Car Remote - sign-in code</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:36rem;margin:3rem auto;padding:0 1rem">
+<h1>Sign-in code</h1>
+<p id="msg">Waiting...</p>
+<pre id="code" style="white-space:pre-wrap;word-break:break-all;background:#f3f3f3;padding:1rem;border-radius:8px;font-size:1.1rem"></pre>
+<button id="copy" style="display:none;font-size:1.1rem;padding:.6rem 1rem">Copy the code</button>
+<p style="color:#555">Copy this code and paste it where the setup script asks for it. It only works once and expires in a few minutes. Don't send it to anyone else.</p>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code"), err = p.get("error_description") || p.get("error");
+  var msg = document.getElementById("msg"), out = document.getElementById("code"), btn = document.getElementById("copy");
+  if (code) {
+    msg.textContent = "Success. Your code is:";
+    out.textContent = code;
+    btn.style.display = "inline-block";
+    btn.onclick = function () {
+      navigator.clipboard.writeText(code).then(function () { btn.textContent = "Copied"; });
+    };
+    history.replaceState(null, "", location.pathname);
+  } else {
+    msg.textContent = err ? "Tesla said: " + err : "No code found in this link. Start the sign-in again.";
+  }
+})();
+</script></body></html>
